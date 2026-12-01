@@ -36,6 +36,7 @@ public class MongoToBigQueryConfig {
 	private static final String SOURCE_MONGO_NAMES = "sourceMongoNames";
 	private static final String BATCH_SIZE = "batchSize";
 	private static final String SERVICE_ACCOUNT_KEY_PATH = "serviceAccountKeyPath";
+	private static final String GLOBAL_IGNORE_FIELDS = "globalIgnoreFields";
 	
 	private static final String MAX_ROWS_PER_STREAM = "maxRowsPerStream";
 	private static final String MAX_STREAM_DURATION_MINUTES = "maxStreamDurationMinutes";
@@ -46,6 +47,7 @@ public class MongoToBigQueryConfig {
     private static final long DEFAULT_STREAM_DURATION_MINUTES = 30; // 30 minutes
     private static final long DEFAULT_MEGABYTES_PER_STREAM = 4096; // 4 GB
     
+    private String[] globalIgnoreFields;
     protected Set<Namespace> includeNamespaces = new HashSet<Namespace>();
 	protected Set<String> includedNamespaceStrings = new HashSet<String>();
 	
@@ -83,6 +85,7 @@ public class MongoToBigQueryConfig {
 		
 		String[] includes = config.getStringArray(INCLUDE_NAMESPACES);
 		setNamespaceFilters(includes);
+		globalIgnoreFields = config.getStringArray(GLOBAL_IGNORE_FIELDS);
 		sourceMongoNames = config.getStringArray(SOURCE_MONGO_NAMES);
 		
 		gcpProjectId = config.getString(PROJECT_ID);
@@ -277,6 +280,10 @@ public class MongoToBigQueryConfig {
 
 	public MongoClient getMetaMongoClient() {
 		return metaMongoClient;
+	}
+
+	public String[] getGlobalIgnoreFields() {
+		return globalIgnoreFields;
 	}
     
     
